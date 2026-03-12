@@ -1,0 +1,55 @@
+---
+title: "Roomie"
+description: "호텔 자율주행 서비스 로봇 — 룸서비스 배송, 길 안내, 엘리베이터 자율 탑승까지."
+status: "archived"
+github: "https://github.com/jinhyuk2me/Roomie"
+tags:
+  - ROS2
+  - Nav2
+  - YOLOv8
+  - DeepSORT
+  - micro-ROS
+  - PyQt
+featured: true
+featuredOrder: 2
+---
+
+Roomie는 호텔 환경에서 자율적으로 업무를 수행하는 서비스 로봇입니다. 룸서비스 배송, 투숙객 길 안내, 엘리베이터 자율 탑승 기능을 갖추고 있습니다.
+
+## My Role
+
+프로젝트 기획 총괄, 시스템 아키텍처 및 ROS2 패키지 구조 설계, 비전 인식 딥러닝 AI 모델 제작 및 비전 서비스 구현, ROS2 x PyQt 기반 Robot GUI 구현을 담당했습니다.
+
+## Key Features
+
+### Room Service Delivery
+- QR코드로 Guest GUI 접속 → 메뉴 주문
+- ArUco Marker 인식으로 정확한 픽업 위치 정렬
+- Nav2 기반 자율주행으로 객실까지 배송
+- 서랍 제어 (문 열림/잠금 센서, 적재 여부 감지)
+
+### Guest Escort
+- 객실 카드 인증 또는 GUI에서 목적지 입력
+- 후면 카메라 + DeepSORT 기반 타겟 추적
+- 고객이 시야에서 벗어나면 정지, 재등장 시 이동 재개
+
+### Elevator Riding
+- Vision Service가 버튼 좌표 인식
+- 로봇 암으로 엘리베이터 버튼 물리적 클릭
+- 상단 디스플레이 OCR로 목적 층 도착 확인
+- 네트워크 불안정 구간 대비 On-Device AI 설계
+
+## Technical Highlights
+
+### Vision Pipeline
+YOLOv8n 단일 모델의 한계를 극복하기 위해 다단계 파이프라인을 설계했습니다.
+- YOLOv8n → ROI 생성
+- CNN → 세부 버튼 분류
+- EasyOCR → 층수 인식
+
+### Arm Control
+Gaussian 속도/가속도 프로파일을 적용하여 로봇 암의 미세 진동(지터)을 최소화했습니다.
+
+### Navigation
+- 웨이포인트 기반 경로 + A* 알고리즘으로 좁은 통로 우회
+- RTR(Rotate-Translate-Rotate) 패턴으로 엘리베이터 정밀 정렬

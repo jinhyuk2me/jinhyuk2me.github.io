@@ -1,0 +1,50 @@
+---
+title: "LeStudio"
+description: "A web-based GUI workbench for Hugging Face LeRobot — covering the full pipeline from hardware setup to policy evaluation."
+status: "active"
+github: "https://github.com/TheMomentLab/LeStudio"
+tags:
+  - Python
+  - FastAPI
+  - React
+  - LeRobot
+  - Robotics
+featured: true
+featuredOrder: 1
+---
+
+LeStudio는 Hugging Face LeRobot의 CLI 기반 워크플로우를 브라우저에서 수행할 수 있게 만든 웹 기반 GUI 워크벤치입니다.
+
+## Why LeStudio
+
+LeRobot은 강력한 로봇 학습 프레임워크지만, 모든 작업이 CLI로 이루어집니다. 하드웨어 셋업, 캘리브레이션, 텔레옵, 데이터 녹화, 학습, 평가까지 — 각 단계마다 긴 명령어를 입력하고, 로그를 터미널에서 추적해야 합니다.
+
+LeStudio는 이 전체 파이프라인을 브라우저 하나로 통합합니다.
+
+## Core Features
+
+### Hardware Setup & Ops
+- 실시간 CPU/RAM/Disk/GPU 모니터링
+- udev 룰 관리 (카메라, 로봇 암)
+- Arm Identify Wizard (disconnect/reconnect diff 기반 자동 인식)
+- USB 대역폭 모니터링
+
+### Operation
+- 멀티 카메라 텔레옵 + 프리플라이트 체크
+- 에피소드 녹화 (키보드 브릿지 — 브라우저에서 next/abort)
+- 녹화 재개 지원
+
+### Data
+- 로컬 데이터셋 탐색, 에피소드 상세 보기, 품질 검증
+- 멀티 카메라 동기 재생 + 타임라인 스크러빙
+- 에피소드 단위 삭제/태깅/필터링
+- Hugging Face Hub 검색 및 다운로드
+
+### ML
+- 학습 오케스트레이션 (CUDA 프리플라이트, 실시간 loss/LR 차트, ETA)
+- 체크포인트 브라우저
+- 정책 평가 + 에피소드별 결과 추적
+
+## Architecture
+
+FastAPI 백엔드 + React 프론트엔드 구조입니다. 프론트엔드 빌드 결과를 FastAPI가 직접 서빙하며, LeRobot은 서브모듈로 관리됩니다.

@@ -1,0 +1,47 @@
+---
+title: "FALCON"
+description: "공항 안전 AI 시스템 — 조류 충돌 예측, FOD 탐지, 수신호 인식, 출입 통제."
+status: "archived"
+github: "https://github.com/jinhyuk2me/FALCON"
+tags:
+  - Unity
+  - Blender
+  - YOLOv8
+  - ByteTrack
+  - TCN
+  - STT
+  - TTS
+featured: false
+---
+
+FALCON은 공항 활주로 환경에서 발생하는 조류 충돌, FOD(이물질), 활주로 오진입 등의 위험요소를 실시간으로 탐지하고 관제사/조종사에게 알림을 제공하는 AI 시스템입니다.
+
+## My Role
+
+Unity/Blender 기반 합성 데이터 파이프라인 구현, 실시간 조류 충돌 위험도 분석 AI 시스템(BDS) 설계 및 구현, 딥러닝 모델 제작, 파일럿 AI 서비스(RedWing) 지상 유도 보조 및 음성 경보 기능 구현을 담당했습니다.
+
+## Two Services
+
+### Hawkeye (관제사용)
+- CCTV 기반 지상 위험요소 탐지 (조류, FOD, 사람, 차량)
+- 쓰러짐 감지 (위험도 게이지 시각화)
+- 구역별 출입 통제 (1~3단계 등급)
+
+### RedWing (조종사용)
+- 운항 위험 경보 (실시간 TTS)
+- 위험도 질의 자동응답 (STT → LLM → TTS)
+- 지상 유도사 수신호 인식 (정지, 전진, 좌우회전)
+
+## Core Technology
+
+### Synthetic Data Pipeline
+Unity 기반 공항 환경 시뮬레이터(RunwaySim)를 구축하여 합성 데이터를 자동 생성했습니다. Polycam으로 3D 스캔 → Blender로 모델링 → Unity에서 자동 라벨링. 시간당 약 3,000장의 이미지+라벨 생성이 가능합니다.
+
+### Bird Detection System (BDS)
+2대의 고정 CCTV로 삼각측량하여 조류의 3D 위치를 추정하고, ByteTrack으로 프레임 간 추적합니다. 조류-항공기 상대 거리/속도/방향을 분석하여 충돌 위험도를 수치화합니다.
+
+### Ground Object Detection
+실제 촬영 + 합성 데이터를 결합한 Hybrid Dataset으로 YOLOv8n-box 모델을 학습했습니다. mAP@0.5 기준 0.9902 달성.
+
+### Pose Estimation
+TCN(Temporal Convolutional Network)으로 유도사 수신호를 인식합니다. 30프레임 시퀀스 입력, 4가지 제스처 분류. 정확도 98.99%.

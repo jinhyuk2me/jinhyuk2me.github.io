@@ -1,0 +1,54 @@
+---
+title: "Shopee"
+description: "원격 로봇 쇼핑 & 자동 포장 시스템 — 주문부터 피킹, 포장, 관제까지 풀 자동화."
+status: "archived"
+github: "https://github.com/jinhyuk2me/Shopee"
+tags:
+  - ROS2
+  - Nav2
+  - MoveIt2
+  - YOLOv11
+  - LLM
+  - Visual Servoing
+  - FastAPI
+featured: true
+featuredOrder: 3
+---
+
+Shopee는 매장 내 쇼핑 과정을 로봇으로 원격화/자동화하는 시스템입니다. 고객이 앱에서 상품을 선택하면 로봇이 매대에서 피킹하고, 듀얼 암 로봇이 자동 포장하며, 관리자는 실시간 관제 대시보드로 모니터링합니다.
+
+## My Role
+
+기술 총괄로서 전체 시스템 및 통신 인터페이스 설계, Main Server(Backend) 구현, 관제 시스템 설계 및 구현을 담당했습니다.
+
+## System Overview
+
+### Pickee (주행 + 피킹 로봇)
+- Nav2 기반 자율주행 + 장애물 회피
+- ArUco 마커 정밀 주차 (Grayscale 폴백 포함)
+- Visual Servoing 기반 상품 피킹
+
+### Packee (포장 로봇)
+- 듀얼 암 로봇의 자동 포장 시퀀스
+- MoveIt2 기반 모션 플래닝
+
+### AI Pipeline
+- YOLOv11로 18종 상품 및 장애물 탐지
+- PoseCNN으로 6D Pose 추정 → 로봇 암 파지 좌표 생성
+- Whisper STT + Qwen LLM (QLoRA SFT) → 음성 명령 처리
+
+### Admin Dashboard
+- Modular UI 기반 통합 관제 시스템
+- 로봇 상태, 주문 관리, ROS2/TCP 모니터링
+- 실시간 JSON 패킷 캡처 및 데이터 무결성 검증
+
+## Technical Challenges
+
+### ArUco Marker Recognition
+조명/각도에 따른 인식 실패 → Grayscale + 이진화 전처리 폴백 로직으로 해결.
+
+### Robot Arm Picking Accuracy
+이동형 로봇의 미세한 정차 위치 차이 → (현재 좌표 - 학습 좌표) 실시간 보정 + PD 제어로 떨림 최소화.
+
+### LLM Hallucination
+모호한 명령("과자로 가줘")에서 엉뚱한 좌표 반환 → 527건 특화 데이터셋으로 QLoRA SFT 진행하여 해결.
